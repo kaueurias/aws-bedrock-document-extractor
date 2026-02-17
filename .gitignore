@@ -1,0 +1,21 @@
+﻿# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+lambda.zip
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# AWS
+.env
+
+# Logs
+*.log

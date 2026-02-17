@@ -1,0 +1,10 @@
+# Copie este arquivo para terraform.tfvars e ajuste os valores
+
+aws_region = "us-east-1"
+project_name = "doc-extractor"
+bedrock_model_id = "us.anthropic.claude-opus-4-6-v1"
+
+# Opções de modelo:
+# - us.anthropic.claude-opus-4-6-v1 (mais preciso, mais caro)
+# - us.anthropic.claude-sonnet-4-5-20250929-v1:0 (balanceado)
+# - us.anthropic.claude-haiku-3-5-20250110-v1:0 (mais rápido, mais barato)

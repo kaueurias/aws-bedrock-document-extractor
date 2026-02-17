@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extração de Dados - Documentos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📄 Extração de Dados - Documentos</h1>
+        <hr>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <h3>📁 Seleção de Documento</h3>
+            
+            <div class="form-group">
+                <label>Tipo de documento:</label>
+                <select id="docType">
+                    <option value="boleto">💰 Boleto</option>
+                    <option value="fatura">📋 Fatura</option>
+                    <option value="identidade">🪪 Documento de Identidade</option>
+                    <option value="certidao_imovel">🏠 Certidão de Imóvel</option>
+                    <option value="contrato">📝 Contrato</option>
+                    <option value="nota_fiscal">🧾 Nota Fiscal</option>
+                    <option value="guia_imposto">🏛️ Guia de Imposto</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Selecione o arquivo PDF:</label>
+                <input type="file" id="fileInput" class="file-upload" accept=".pdf" />
+                <small style="display: block; margin-top: 0.5rem; color: rgba(250, 250, 250, 0.6); font-size: 0.75rem;">
+                    ⚠️ Limite: 6 MB
+                </small>
+            </div>
+
+            <button class="btn-primary" id="extractBtn" onclick="extractData()">
+                🚀 Processar Documento
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="column">
+                <h2>📄 Visualização do Documento</h2>
+                <p class="column-subtitle" id="fileName">Nenhum arquivo selecionado</p>
+                <div class="pdf-viewer" id="pdfViewer">
+                    <div class="info-message">
+                        <p>👈 Selecione um documento na barra lateral para visualizar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column">
+                <h2>🤖 Extração de Dados</h2>
+                <p class="column-subtitle">Resultado do processamento</p>
+                <div class="extraction-panel">
+                    <div id="initialMessage" class="info-message">
+                        <p>Selecione um documento e clique em "Processar Documento"</p>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Processando documento com AWS Bedrock...</p>
+                    </div>
+
+                    <div class="result-box" id="resultBox"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

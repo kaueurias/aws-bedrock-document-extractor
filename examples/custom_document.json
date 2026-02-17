@@ -1,0 +1,22 @@
+{
+  "document_type": "recibo_pagamento",
+  "description": "Recibo de pagamento customizado",
+  "fields": [
+    "numero_recibo",
+    "data_emissao",
+    "valor_pago",
+    "forma_pagamento",
+    "pagador",
+    "cpf_cnpj_pagador",
+    "beneficiario",
+    "cpf_cnpj_beneficiario",
+    "descricao_pagamento",
+    "observacoes"
+  ],
+  "validation": {
+    "valor_pago": "numeric",
+    "data_emissao": "date",
+    "cpf_cnpj_pagador": "cnpj_or_cpf",
+    "cpf_cnpj_beneficiario": "cnpj_or_cpf"
+  }
+}
